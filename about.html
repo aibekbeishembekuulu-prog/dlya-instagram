@@ -1,0 +1,287 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090a0e">
+<meta name="description" content="Tez Kargo — доставка из Китая в Токмок. Собственная система отслеживания посылок.">
+<title>О нас — Tez Kargo</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #090a0e;
+  color: #fff;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.page {
+  max-width: 760px;
+  margin: auto;
+  min-height: 100vh;
+  padding: 25px 20px 35px;
+  background:
+    radial-gradient(ellipse at top right,
+    rgba(237,23,40,.25), transparent 40%),
+    linear-gradient(180deg,#0c0d13,#17131a,#4a0710);
+}
+
+.back {
+  display: inline-block;
+  color: #fff;
+  background: rgba(255,255,255,.09);
+  border: 1px solid rgba(255,255,255,.15);
+  padding: 13px 20px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-bottom: 25px;
+}
+
+.header {
+  text-align: center;
+  padding: 20px 5px 30px;
+}
+
+.logo {
+  font-size: 46px;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: 34px;
+  margin: 0 0 15px;
+}
+
+.red {
+  color: #ff2439;
+}
+
+.subtitle {
+  color: #d2d2d8;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.intro {
+  background: linear-gradient(135deg,#ed1728,#a50016);
+  padding: 25px;
+  border-radius: 25px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 30px rgba(237,23,40,.2);
+}
+
+.intro h2 {
+  font-size: 23px;
+  margin: 0 0 12px;
+}
+
+.intro p {
+  line-height: 1.7;
+  margin: 0;
+  font-size: 16px;
+}
+
+.section-title {
+  font-size: 23px;
+  margin: 30px 0 18px;
+}
+
+.card {
+  background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 22px;
+  padding: 20px;
+  margin-bottom: 13px;
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.icon {
+  font-size: 30px;
+  min-width: 35px;
+}
+
+.card h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.card p {
+  margin: 0;
+  color: #d2d2d8;
+  line-height: 1.6;
+  font-size: 15px;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.fact {
+  background: #fff;
+  color: #111;
+  border-radius: 20px;
+  padding: 22px 12px;
+  text-align: center;
+}
+
+.fact strong {
+  display: block;
+  color: #ed1728;
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.fact small {
+  color: #555;
+}
+
+.final {
+  text-align: center;
+  background: #ed1728;
+  border-radius: 24px;
+  padding: 25px 20px;
+  margin-top: 30px;
+}
+
+.final h2 {
+  font-size: 23px;
+  margin: 0 0 12px;
+}
+
+.final p {
+  line-height: 1.6;
+  margin: 0;
+}
+
+footer {
+  text-align: center;
+  color: #aaa;
+  font-size: 12px;
+  margin-top: 30px;
+}
+
+@media(max-width:380px) {
+  h1 { font-size: 29px; }
+  .card { padding: 16px; gap: 12px; }
+  .fact strong { font-size: 23px; }
+}
+</style>
+</head>
+
+<body>
+
+<main class="page">
+
+<a class="back" href="index.html">← Назад на главную</a>
+
+<header class="header">
+  <div class="logo">📦</div>
+  <h1>Tez <span class="red">Kargo</span></h1>
+  <div class="subtitle">
+    Доставка товаров из Китая в Токмок
+  </div>
+</header>
+
+<section class="intro">
+  <h2>Мы не умеем красиво говорить — зато красиво работаем! 😁</h2>
+  <p>
+    Мы не просто доставляем товары, мы делаем процесс
+    доставки удобным и прозрачным.
+  </p>
+</section>
+
+<h2 class="section-title">📲 Больше никаких вопросов: «Где мой груз?»</h2>
+
+<div class="card">
+  <div class="icon">💻</div>
+  <div>
+    <h3>Собственная система отслеживания</h3>
+    <p>
+      Для наших клиентов мы разработали собственную
+      систему отслеживания посылок.
+      Теперь вся информация доступна прямо в вашем телефоне.
+    </p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="icon">🇨🇳</div>
+  <div>
+    <h3>Товар поступил на склад в Китае</h3>
+    <p>Вы узнаете, когда ваша посылка поступит на наш склад.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="icon">🚚</div>
+  <div>
+    <h3>Груз находится в пути</h3>
+    <p>Получите уведомление, когда ваш товар отправится из Китая.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="icon">🏢</div>
+  <div>
+    <h3>Посылка в офисе Tez Kargo</h3>
+    <p>Узнайте, когда ваша посылка прибудет в Токмок и будет готова к выдаче.</p>
+  </div>
+</div>
+
+<div class="card">
+  <div class="icon">✅</div>
+  <div>
+    <h3>Заказ выдан клиенту</h3>
+    <p>Выдача посылки завершена. Все этапы доставки прозрачны и доступны для вас.</p>
+  </div>
+</div>
+
+<h2 class="section-title">Наши условия</h2>
+
+<div class="facts">
+  <div class="fact">
+    <strong>225 сом</strong>
+    <small>За 1 кг</small>
+  </div>
+
+  <div class="fact">
+    <strong>8–10 дней</strong>
+    <small>После отправки из Китая</small>
+  </div>
+</div>
+
+<div class="card">
+  <div class="icon">❤️</div>
+  <div>
+    <h3>Забота о каждом клиенте</h3>
+    <p>
+      Наша цель — не просто доставлять товары,
+      а делать доставку удобной, прозрачной
+      и понятной для каждого клиента.
+    </p>
+  </div>
+</div>
+
+<section class="final">
+  <h2>Tez Kargo — меньше вопросов, больше удобства!</h2>
+  <p>Доставка с заботой о вас ❤️</p>
+</section>
+
+<footer>
+  TEZ KARGO · ДОСТАВКА ИЗ КИТАЯ В ТОКМОК
+</footer>
+
+</main>
+
+</body>
+</html>
