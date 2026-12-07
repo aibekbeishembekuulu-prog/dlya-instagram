@@ -1,0 +1,437 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101116">
+  <meta name="description" content="Tez Kargo — доставка товаров из Китая в Токмок.">
+  <title>Tez Kargo — Доставка из Китая</title>
+
+  <style>
+    :root {
+      --red: #ed1728;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: #090a0e;
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      width: min(100%, 760px);
+      margin: 0 auto;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 92% 68%, rgba(237,23,40,.32), transparent 34%),
+        linear-gradient(180deg, #0b0d13 0%, #12131a 62%, #5c0710 100%);
+      min-height: 100vh;
+      padding: 24px 22px 30px;
+    }
+
+    .hero-art {
+      width: calc(100% + 44px);
+      margin: -24px -22px 22px;
+      line-height: 0;
+    }
+
+    .hero-art img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .facts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 22px 0 24px;
+    }
+
+    .fact {
+      min-height: 112px;
+      border: 1px solid rgba(255,255,255,.17);
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.035));
+      box-shadow: 0 10px 25px rgba(0,0,0,.25);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px;
+    }
+
+    .fact-icon {
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    .fact strong {
+      display: block;
+      font-size: clamp(23px,4.5vw,34px);
+      white-space: nowrap;
+    }
+
+    .fact small {
+      display: block;
+      color: #d6d7dc;
+      font-size: 15px;
+      margin-top: 5px;
+    }
+
+    .primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      width: 100%;
+      min-height: 88px;
+      border-radius: 48px;
+      background: linear-gradient(100deg,#ff1b32,#d9001b);
+      box-shadow: 0 10px 28px rgba(237,23,40,.3), inset 0 1px 0 rgba(255,255,255,.25);
+      font-size: clamp(17px,3.6vw,25px);
+      font-weight: 900;
+      text-align: center;
+      padding: 18px;
+      transition: transform .2s, filter .2s;
+    }
+
+    .primary:hover,
+    .link-card:hover {
+      transform: translateY(-3px);
+      filter: brightness(1.08);
+    }
+
+    .links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 20px 0 24px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-height: 102px;
+      padding: 15px;
+      border-radius: 22px;
+      background: #f7f7f8;
+      color: #11131a;
+      box-shadow: 0 8px 20px rgba(0,0,0,.2);
+      transition: transform .2s, filter .2s;
+    }
+
+    .link-icon {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      border-radius: 15px;
+      display: grid;
+      place-items: center;
+      background: #eee;
+      overflow: hidden;
+    }
+
+    .link-icon img {
+      display: block;
+      width: 27px;
+      height: 27px;
+      object-fit: contain;
+    }
+
+    .whatsapp-icon { background: #e8f9ee; }
+    .instagram-icon { background: #fff0f5; }
+    .gis-icon { background: #e7f8ed; }
+    .telegram-icon { background: #e8f5ff; }
+
+    .gis-icon svg {
+      display: block;
+      width: 34px;
+      height: 34px;
+    }
+
+    .link-card strong {
+      display: block;
+      font-size: clamp(15px,3vw,20px);
+    }
+
+    .link-card small {
+      display: block;
+      color: #626570;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    .slogan {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      text-align: center;
+      background: #090b10;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 20px;
+      padding: 20px 12px;
+      margin: 26px 0 20px;
+      font-size: clamp(14px,3vw,20px);
+      font-weight: 900;
+    }
+
+    .slogan:before,
+    .slogan:after {
+      content: "";
+      height: 2px;
+      flex: 1;
+      background: var(--red);
+      max-width: 65px;
+    }
+
+    .map {
+      border-radius: 22px;
+      overflow: hidden;
+      min-height: 135px;
+      background: linear-gradient(120deg,#e7e6df,#cfd5c8);
+      color: #17191f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 22px;
+      position: relative;
+    }
+
+    .map:before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: .28;
+      background:
+        repeating-linear-gradient(25deg,transparent 0 24px,#89928a 25px 27px,transparent 28px 55px),
+        repeating-linear-gradient(110deg,transparent 0 36px,#a4a89c 37px 39px,transparent 40px 75px);
+    }
+
+    .map-label {
+      position: relative;
+      background: rgba(255,255,255,.92);
+      padding: 14px 20px;
+      border-radius: 18px;
+      font-weight: 800;
+      box-shadow: 0 5px 18px rgba(0,0,0,.12);
+    }
+
+    .map-label small {
+      display: block;
+      font-weight: 500;
+      color: #555;
+      margin-top: 5px;
+    }
+
+    footer {
+      text-align: center;
+      color: #c6c7ce;
+      font-size: 12px;
+      padding: 20px 0 0;
+    }
+
+    @media(max-width:480px) {
+      .page { padding: 18px 16px 24px; }
+
+      .hero-art {
+        width: calc(100% + 32px);
+        margin: -18px -16px 18px;
+      }
+
+      .fact {
+        padding: 13px;
+        gap: 9px;
+        min-height: 94px;
+        border-radius: 18px;
+      }
+
+      .fact-icon { font-size: 27px; }
+      .fact small { font-size: 12px; }
+      .links { gap: 10px; }
+
+      .link-card {
+        padding: 11px;
+        gap: 9px;
+        min-height: 88px;
+        border-radius: 17px;
+      }
+
+      .link-icon {
+        width: 39px;
+        height: 39px;
+        flex-basis: 39px;
+        border-radius: 12px;
+      }
+
+      .link-icon img {
+        width: 23px;
+        height: 23px;
+      }
+
+      .gis-icon svg {
+        width: 29px;
+        height: 29px;
+      }
+
+      .link-card small { font-size: 12px; }
+      .primary { min-height: 76px; border-radius: 40px; }
+    }
+
+    @media(max-width:360px) {
+      .facts { grid-template-columns: 1fr; }
+      .link-card { gap: 7px; padding: 9px; }
+
+      .link-icon {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+      }
+
+      .link-icon img {
+        width: 21px;
+        height: 21px;
+      }
+
+      .gis-icon svg {
+        width: 26px;
+        height: 26px;
+      }
+
+      .link-card strong { font-size: 13px; }
+      .link-card small { font-size: 11px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+
+    <section class="hero-art" aria-label="Tez Kargo — доставка из Китая">
+      <img src="tez_kargo_banner.png"
+           alt="Tez Kargo — доставка из Китая в Токмок">
+    </section>
+
+    <section class="facts" aria-label="Условия доставки">
+      <div class="fact">
+        <div class="fact-icon">⚖</div>
+        <div>
+          <strong>225 сом</strong>
+          <small>За 1 кг</small>
+        </div>
+      </div>
+
+      <div class="fact">
+        <div class="fact-icon">▦</div>
+        <div>
+          <strong>8–10 дней</strong>
+          <small>После отправки из Китая</small>
+        </div>
+      </div>
+    </section>
+
+    <a class="primary"
+       href="https://t.me/Tez_kargo_bot"
+       target="_blank" rel="noopener">
+      ♙ &nbsp; ПОЛУЧИТЬ ПЕРСОНАЛЬНЫЙ КОД &nbsp; ›
+    </a>
+
+    <section class="links">
+
+      <!-- WHATSAPP -->
+      <a class="link-card"
+         href="https://wa.me/996778770023"
+         target="_blank" rel="noopener">
+        <span class="link-icon whatsapp-icon">
+          <img src="https://cdn.simpleicons.org/whatsapp/25D366"
+               alt="WhatsApp">
+        </span>
+        <span>
+          <strong>WhatsApp</strong>
+          <small>Напишите компании Тез Карго Токмок</small>
+        </span>
+      </a>
+
+      <!-- INSTAGRAM -->
+      <a class="link-card"
+         href="https://www.instagram.com/tez_kargo001?knvt=azhlYzU3bTV6N2g="
+         target="_blank" rel="noopener">
+        <span class="link-icon instagram-icon">
+          <img src="https://cdn.simpleicons.org/instagram/E4405F"
+               alt="Instagram">
+        </span>
+        <span>
+          <strong>Instagram</strong>
+          <small>Наш аккаунт</small>
+        </span>
+      </a>
+
+      <!-- 2GIS: SVG ИКОНКА ВСТРОЕНА В HTML -->
+      <a class="link-card"
+         href="https://2gis.kg/bishkek/geo/70000001110377570?inv_by=79229c388a65473b97445674f15142d0&inv_ts=1796619007"
+         target="_blank" rel="noopener">
+
+        <span class="link-icon gis-icon">
+          <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="2GIS">
+            <path d="M24 3C14.6 3 7 10.5 7 19.8C7 32 24 45 24 45S41 32 41 19.8C41 10.5 33.4 3 24 3Z" fill="#00A86B"/>
+            <circle cx="24" cy="19.5" r="11.5" fill="#FFFFFF"/>
+            <path d="M18.5 16.2C18.5 13.8 20.5 12.2 23.8 12.2C27 12.2 29.2 13.8 29.2 16.3C29.2 18.2 28.1 19.4 25.8 21L22.2 23.5H29.5V27H17.8V24.1L23.7 19.8C25.2 18.7 25.8 18 25.8 16.8C25.8 15.7 25.1 15.1 23.8 15.1C22.5 15.1 21.7 15.9 21.7 17.1H18.5V16.2Z" fill="#00A86B"/>
+          </svg>
+        </span>
+
+        <span>
+          <strong>Адрес и карта</strong>
+          <small>Наш офис в Токмоке</small>
+        </span>
+      </a>
+
+      <!-- TELEGRAM -->
+      <a class="link-card"
+         href="https://t.me/Tez_kargo_bot"
+         target="_blank" rel="noopener">
+        <span class="link-icon telegram-icon">
+          <img src="https://cdn.simpleicons.org/telegram/229ED9"
+               alt="Telegram">
+        </span>
+        <span>
+          <strong>Что умеет этот бот?</strong>
+          <small>Открыть Telegram-бот</small>
+        </span>
+      </a>
+
+    </section>
+
+    <div class="slogan">
+      ❤ &nbsp; TEZ KARGO — ДОСТАВКА С ЗАБОТОЙ О ВАС
+    </div>
+
+    <a class="map"
+       href="https://2gis.kg/bishkek/geo/70000001110377570?inv_by=79229c388a65473b97445674f15142d0&inv_ts=1796619007"
+       target="_blank" rel="noopener">
+      <span class="map-label">
+        📍 Токмок, ул. Узбекская 6а/2
+        <small>Рядом с Монолитом · Открыть карту</small>
+      </span>
+    </a>
+
+    <footer>
+      TEZ KARGO · ДОСТАВКА ИЗ КИТАЯ В ТОКМОК
+    </footer>
+
+  </main>
+</body>
+</html>
